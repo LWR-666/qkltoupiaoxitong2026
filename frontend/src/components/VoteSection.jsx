@@ -3,6 +3,7 @@ import "./VoteSection.css";
 function VoteSection({
   account,
   hasVoted,
+  voting = false,
   candidates = [],
   selectedId,
   onSelectCandidate,
@@ -16,6 +17,9 @@ function VoteSection({
 
   if (!isConnected) {
     buttonText = "请先连接";
+    isDisabled = true;
+  } else if (voting) {
+    buttonText = "投票中...";
     isDisabled = true;
   } else if (hasVoted) {
     buttonText = "已投票";
@@ -32,7 +36,7 @@ function VoteSection({
       <select
         className="candidate-select"
         value={selectedId}
-        disabled={!isConnected || hasVoted}
+        disabled={!isConnected || hasVoted || voting}
         onChange={(e) => onSelectCandidate(e.target.value)}
       >
         <option value="">选择候选人...</option>
@@ -54,6 +58,7 @@ function VoteSection({
       <button className="connect-wallet-btn" onClick={onConnectWallet}>
         {isConnected ? "已开启" : "开启MetaMask"}
       </button>
+      <p className="vote-hint">每个钱包地址只能投一票</p>
     </div>
   );
 }
